@@ -4,7 +4,6 @@
 import json
 import sys
 from pathlib import Path
-
 import joblib
 import matplotlib
 matplotlib.use("Agg")
@@ -91,7 +90,7 @@ svm_pipe, svm_gs = tune(
 vocab_size = len(lr_pipe.named_steps["tfidf"].vocabulary_)
 print("TF-IDF vocabulary size (LR pipeline):", vocab_size)
 
-#  5. Bonus A – ensembles (same TF-IDF config as the tuned LR, base models fit on train only)
+# ## 5. Bonus A – ensembles (same TF-IDF config as the tuned LR, base models fit on train only)
 
 tf_params = {
     "ngram_range": lr_pipe.named_steps["tfidf"].ngram_range,
