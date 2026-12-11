@@ -1,0 +1,86 @@
+# Part A (2/2): Bonus: Ensemble Models and Linear Regression from Scratch
+
+# 1. Install and import
+
+# Requirements: pip install kagglehub numpy pandas matplotlib scikit-learn
+
+import os
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.model_selection import train_test_split
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import LinearRegression
+from sklearn.neighbors import KNeighborsRegressor
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.ensemble import VotingRegressor, BaggingRegressor, GradientBoostingRegressor
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+# 2. Load the data
+
+import kagglehub
+
+path = kagglehub.dataset_download("mirichoi0218/insurance")
+df = pd.read_csv(os.path.join(path, "insurance.csv"))
+
+print(df.shape)
+print(df.head())
+
+# 3. Preprocessing
+
+df = df.drop_duplicates().reset_index(drop=True)
+
+df["sex"] = (df["sex"] == "male").astype(int)
+df["smoker"] = (df["smoker"] == "yes").astype(int)
+df = pd.get_dummies(df, columns=["region"], drop_first=True, dtype=int)
+
+df["obese"] = (df["bmi"] >= 30).astype(int)
+df["smoker_obese"] = df["smoker"] * df["obese"]
+
+X = df.drop(columns="charges")
+y = df["charges"]
+
+print(list(X.columns))
+print(X.shape)
+
+# 4. Split the data (70% train, 15% validation, 15% test)
+
+X_train, X_temp, y_train, y_temp = train_test_split(X, y, test_size=0.3, random_state=42)
+X_val, X_test, y_val, y_test = train_test_split(X_temp, y_temp, test_size=0.5, random_state=42)
+
+print(X_train.shape, X_val.shape, X_test.shape)
+
+# 5. Scaling (fit on train only)
+
+scaler = StandardScaler()
+X_train_s = scaler.fit_transform(X_train)
+X_val_s = scaler.transform(X_val)
+X_test_s = scaler.transform(X_test)
+
+# 6. Base models: Linear Regression and KNN
+
+lr_model = LinearRegression()
+lr_model.fit(X_train_s, y_train)
+
+print("Validation R2:", round(r2_score(y_val, lr_model.predict(X_val_s)), 4))
+
+best_r2 = -1
+val_scores = []
+for k in range(1, 31):
+    model = KNeighborsRegressor(n_neighbors=k)
+    model.fit(X_train_s, y_train)
+    r2 = r2_score(y_val, model.predict(X_val_s))
+    val_scores.append(r2)
+    if r2 > best_r2:
+        best_r2 = r2
+        best_k = k
+
+print("Best k:", best_k, "Validation R2:", round(best_r2, 4))
+
+plt.plot(range(1, 31), val_scores)
+plt.xlabel("k")
+plt.ylabel("Validation R2")
+plt.show()
+
+knn_model = KNeighborsRegressor(n_neighbors=best_k)
+knn_model.fit(X_train_s, y_train)
