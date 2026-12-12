@@ -1,0 +1,10 @@
+streamlit
+numpy
+pandas
+scipy
+scikit-learn==1.8.0
+scikit-image
+opencv-python-headless
+pillow
+joblib
+kagglehub
