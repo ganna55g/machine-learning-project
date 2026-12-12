@@ -68,6 +68,6 @@ def render():
 
     with tab_res:
         df = pd.DataFrame({"Test accuracy": TEST_ACC})
-        st.dataframe(df.style.format("{:.1%}").highlight_max(color="#14532d"), width="stretch")
+        st.dataframe(df.style.format("{:.1%}").highlight_max(props="background-color:#14532d;color:#fff"), width="stretch")
         st.bar_chart(df)
         st.caption("K-Means silhouette score = 0.042 → clusters overlap heavily.")

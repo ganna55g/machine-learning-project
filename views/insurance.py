@@ -62,6 +62,6 @@ def render():
         st.caption(f"Evaluated once on the held-out test set ({metrics['n_test']} rows) · "
                    f"best k = {metrics['best_k']} · best n_estimators = {metrics['best_n']}")
         tbl = pd.DataFrame(metrics["models"]).T.round(3)
-        st.dataframe(tbl.style.highlight_min(subset=["MAE", "RMSE"], color="#14532d")
-                     .highlight_max(subset=["R2"], color="#14532d"), width="stretch")
+        st.dataframe(tbl.style.highlight_min(subset=["MAE", "RMSE"], props="background-color:#14532d;color:#fff")
+                     .highlight_max(subset=["R2"], props="background-color:#14532d;color:#fff"), width="stretch")
         st.bar_chart(tbl["R2"])

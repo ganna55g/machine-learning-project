@@ -66,7 +66,7 @@ def render():
                  "Spam recall": v["report"]["spam"]["recall"], "Spam F1": v["report"]["spam"]["f1-score"]}
                 for k, v in results["models"].items()]
         df = pd.DataFrame(rows).set_index("Model")
-        st.dataframe(df.style.format("{:.3f}").highlight_max(color="#14532d"), width="stretch")
+        st.dataframe(df.style.format("{:.3f}").highlight_max(props="background-color:#14532d;color:#fff"), width="stretch")
         pick = st.selectbox("Confusion matrix for", list(results["models"]))
         st.dataframe(pd.DataFrame(results["models"][pick]["confusion_matrix"],
                                   index=["true ham", "true spam"], columns=["pred ham", "pred spam"]),
