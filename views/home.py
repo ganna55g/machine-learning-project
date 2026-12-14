@@ -29,12 +29,12 @@ def render():
     s_big, s_sub = _spam()
     c1, c2, c3 = st.columns(3, gap="medium")
     with c1:
-        ui.card("Part A · Insurance", a_sub, a_big, ["Regression", "Tabular"])
+        ui.card("🏥 Part A · Insurance", a_sub, a_big, ["Regression", "Tabular"])
     with c2:
-        ui.card(" Part B · Flowers", "Best: Logistic Regression", "62.0%",
+        ui.card("🌸 Part B · Flowers", "Best: Logistic Regression", "62.0%",
                 ["Classification", "Images"])
     with c3:
-        ui.card(" Part C · Spam", s_sub, s_big, ["Classification", "Text"])
+        ui.card("💬 Part C · Spam", s_sub, s_big, ["Classification", "Text"])
 
     st.markdown("### How it works")
     st.markdown("""
