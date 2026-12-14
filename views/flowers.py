@@ -12,14 +12,14 @@ import ui
 
 ROOT = Path(__file__).resolve().parent.parent / "image"
 sys.path.insert(0, str(ROOT))
-from features import IMG_SIZE, extract_features  # noqa: E402
+from features import IMG_SIZE, extract_features 
 
 MODELS = ROOT / "models"
 EMOJI = {"daisy": "🌼", "dandelion": "🌾", "rose": "🌹", "sunflower": "🌻", "tulip": "🌷"}
 
-# Test accuracies copied from part_b_flowers.ipynb (648 test images)
-TEST_ACC = {"Logistic Regression": 0.4753, "KNN": 0.3920, "Voting (LR + KNN)": 0.4707,
-            "Logistic Regression (scratch)": 0.4769, "K-Means": 0.3148}
+TEST_ACC = {"Logistic Regression": 0.6204, "KNN": 0.5262, "Voting (LR + KNN)": 0.6065,
+            "Logistic Regression (scratch)": 0.5818, "K-Means": 0.3395,
+            "K-Means (40 clusters)": 0.375}
 
 
 @st.cache_resource
@@ -62,7 +62,7 @@ def render():
                     label = classes[int(np.argmax(p))]
                     ui.result("Predicted flower", f"{EMOJI.get(label, '')} {label}", "info")
                     ui.prob_bars({f"{EMOJI.get(c, '')} {c}": float(v) for c, v in zip(classes, p)})
-                st.caption("⚠️ Classic features give ~47% accuracy on this dataset, so treat results as a demo.")
+                st.caption(" Classic features give ~62% accuracy on this dataset, so treat results as a demo.")
         else:
             st.info("Upload a daisy, dandelion, rose, sunflower or tulip photo.", icon="📷")
 
@@ -70,4 +70,4 @@ def render():
         df = pd.DataFrame({"Test accuracy": TEST_ACC})
         st.dataframe(df.style.format("{:.1%}").highlight_max(props="background-color:#14532d;color:#fff"), width="stretch")
         st.bar_chart(df)
-        st.caption("K-Means silhouette score = 0.042 → clusters overlap heavily.")
+        st.caption("K-Means silhouette score = 0.005 → clusters overlap heavily")

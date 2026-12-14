@@ -10,7 +10,7 @@ import ui
 
 ROOT = Path(__file__).resolve().parent.parent / "YouTube-Comment-Spam-Detector"
 sys.path.insert(0, str(ROOT))
-import text_utils  # noqa: E402  (needed to unpickle ScratchLogReg + clean_text)
+import text_utils  
 
 MODELS = ROOT / "models"
 FILES = {"Voting (soft)": "voting.joblib", "Stacking": "stacking.joblib",

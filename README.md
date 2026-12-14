@@ -5,7 +5,7 @@ Three classic machine learning tasks on three different data types, wrapped in a
 | Part | Task | Data | Best test result |
 |------|------|------|------------------|
 | **A. Insurance** | Regression | Tabular (medical costs) | R² = 0.877 (Boosting) |
-| **B. Flowers** | Image classification | Images (5 classes) | 47.7% accuracy (Logistic Regression, scratch ≈ sklearn) |
+| **B. Flowers** | Image classification | Images (5 classes) | 62.0% accuracy (Logistic Regression) |
 | **C. Spam** | Text classification | YouTube comments | 95.8% accuracy (Soft Voting) |
 
 **Same recipe in every part:** 70 / 15 / 15 train / validation / test split, hyperparameters tuned on the validation set only, test set evaluated **once**. Each part also includes a bonus: ensemble models and one algorithm written from scratch with NumPy.
@@ -54,7 +54,7 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
-> The saved models were pickled with a specific scikit-learn version. `requirements.txt` pins `scikit-learn==1.9.1`. If you use a different version and a model fails to load, retrain it (see below).
+> The saved models were pickled with a specific scikit-learn version. `requirements.txt` pins `scikit-learn==1.6.1`, the version the saved models were created with. A different version may fail to load them (or warn).
 
 ---
 
@@ -87,7 +87,7 @@ python train_insurance.py path/to/insurance.csv
 ## Part B: Flower Classification (Images)
 
 - **Dataset:** [Flowers Recognition](https://www.kaggle.com/datasets/alxmamaev/flowers-recognition): daisy, dandelion, rose, sunflower, tulip (not stored in the repo, downloaded in the notebook with `kagglehub`).
-- **Pipeline:** resize to 64×64 → features (HOG on grayscale + HSV histograms, 476 features) → StandardScaler → PCA → classifier.
+- **Pipeline:** resize to 64×64 → features (HOG on grayscale + HSV histograms, 476 features) → StandardScaler → PCA (95% variance, 209 components) → classifier.
 - **Models:** Logistic Regression, KNN, K-Means (clusters mapped to labels), Soft Voting (LR + KNN).
 - **Bonus:** Logistic Regression from scratch (NumPy).
 
@@ -95,13 +95,13 @@ Test results (648 images):
 
 | Model | Accuracy |
 |-------|---------:|
-| Logistic Regression | 47.5% |
-| Logistic Regression (scratch) | 47.7% |
-| Voting (LR + KNN) | 47.1% |
-| KNN | 39.2% |
-| K-Means | 31.5% (silhouette 0.042) |
+| **Logistic Regression** | **62.0%** |
+| Voting (LR + KNN) | 60.6% |
+| Logistic Regression (scratch) | 58.2% |
+| KNN | 52.6% |
+| K-Means (5 clusters) | 34.0% (silhouette 0.005) |
 
-Classic hand-crafted features cap out around 47% on this dataset, so the app is a demo. A CNN would be the natural next step.
+Hand-crafted features (HOG + color) reach about 62% on this dataset. A CNN would be the natural next step.
 
 Training lives in `image/part_b_flowers.ipynb` (Colab recommended). The last cell saves everything into `image/models/`.
 
